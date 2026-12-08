@@ -41,7 +41,7 @@ agentcore-handson/
     │   └── agentcore-stack.ts … ★スタック定義（イメージビルド・Runtime・IAM 権限）
     ├── cdk.json               … CDK の設定。"app" が bin/app.ts を指している
     ├── package.json           … CDK の依存パッケージ（CDK CLI もここで固定）
-    └── tsconfig.json / jest.config.js  … jest.config.js は test/ を削除したため現在は使われていない
+    └── tsconfig.json          … TypeScript の設定
 ```
 
 ★ が普段触るファイル。
@@ -224,4 +224,4 @@ npx cdk deploy       # デプロイする
 | APIキーの渡し方 | 環境変数 `TAVILY_API_KEY`（デプロイ時に設定） | Secrets Manager `bdcore/tavily-key` | 記事の「本番環境での推奨」を採用 |
 | AgentCore の CDK ライブラリ | `@aws-cdk/aws-bedrock-agentcore-alpha` | `aws-cdk-lib/aws-bedrockagentcore` | alpha 版が非推奨になり、正式版が `aws-cdk-lib` に入ったため |
 | `cdk.json` の `"app"` | `bin/cdk.ts`（cdk init の初期値のまま） | `bin/app.ts` | 初期値のままだと空のスタックがデプロイされるため |
-| init の雛形ファイル | `cdk/bin/cdk.ts`・`cdk/lib/cdk-stack.ts`・`cdk/test/`・`backend/src/agentcore_handson_backend/` | 削除 | 使っていないため |
+| init の雛形ファイル | `cdk/bin/cdk.ts`・`cdk/lib/cdk-stack.ts`・`cdk/test/`・`cdk/jest.config.js`・`backend/src/agentcore_handson_backend/` | 削除（jest 関連のパッケージと `npm test` も削除） | 使っていないため |
